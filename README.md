@@ -4,18 +4,17 @@ Static site for the Volumetric Additive Manufacturing Symposium at UC Berkeley.
 No build step, no dependencies — plain HTML, one stylesheet, two small scripts.
 
 ```
-index.html      Home: hero, key dates (the only place they live), about + 2025 photo, research
-                gallery, the two days in brief, organizers, sponsors
-program.html    Overview table, Thursday build workshop (incl. how to apply), Friday
-                symposium schedule, topic areas, reading list, FAQ
-speakers.html   2027 speakers (coming soon), suggest a speaker or session
-posters.html    Call for posters with the embedded Google Form
-venue.html      Venue, travel, virtual attendance, visas, hotels, meals, photography
-register.html   Registration (embedded Google Form), fees, students, code of conduct
-archive.html    Past symposia: the 2025 program, speakers, and photos
-attend.html     Redirect only: old links (and emails already sent) forward to the new pages
-assets/         css, js, images, and the 2025 schedule PDF
-_private/       Internal planning notes and generators. Git-ignored; do not publish.
+index.html         Home: the two 2027 themes, the two days, key dates, photos, organizers, sponsors
+program.html       Thursday OpenCAL build workshop (with the application button) and the Friday schedule
+speakers.html      2027 speakers (coming soon) and how to suggest one
+posters.html       Call for posters with the embedded Google Form
+publications.html  Major VAM papers from the past year, grouped by theme
+venue.html         Locations, travel, hotels, accessibility, visa letters
+register.html      Registration (embedded Google Form), fees, students, code of conduct
+archive.html       Past symposia: 2026 placeholder, the 2025 program and photos
+attend.html        Redirect only: old links (and emails already sent) forward to the new pages
+assets/            css, js, images, and the 2025 schedule PDF
+_private/          Internal planning notes and generators. Git-ignored; do not publish.
 ```
 
 Each nav item is its own page, and each piece of information lives in one place;
@@ -91,32 +90,23 @@ These were inferred from the planning documents and need a real decision:
   site. Add people only once they have accepted.
 - **Workshop cost.** Described as "seeking funding to subsidise ~10 kits at ~$1,500 each".
   Replace with real pricing once funding is settled.
-- **Code of conduct.** `attend.html#conduct` is a standard short code with reporting to the
+- **Code of conduct.** `register.html#conduct` is a standard short code with reporting to the
   contact address. Confirm the reporting contact (a second, non-organizer contact is good
   practice) and check it against campus event policy.
 - **Student travel support** is described as "being sought" with priority for poster
   presenters. Change to firm terms or remove once funding is known.
 - **Invitation letters, confirmation letters, no hotel block** are stated as offered on
   request. Make sure someone actually owns those requests.
-- **Photography notice** says sessions may be photographed and recorded with speaker
-  permission. Adjust if Berkeley requires a specific consent form.
-- **Speakers.** No 2027 speakers are shown; both speaker sections say the agenda and lineup
-  are still being worked out. The placeholder cards (Hayden Taylor in every slot) are kept in
-  `_private/speakers.py` behind `INJECT_SPEAKERS = False`; flip it and fill `PEOPLE` once real
-  speakers accept. His headshot stays at `assets/img/speakers/hayden-taylor.jpg` for that.
-- **Topic areas and reading list.** `program.html#topics` defines eight topic areas
-  distilled from ~45 papers (2024–2026); `#reading` lists them by topic with a 2026 badge,
-  and the same eight topics are the poster categories on the Attend page. All of this is
-  data in `_private/speakers.py` (`TOPICS`). Links go to Consensus; swap for DOIs if preferred.
-- **2025 speakers** (archive page) are a text roster grouped by session; no photos.
+- **Speakers.** No 2027 speakers are shown; add them to `speakers.html` in `_private/build_site.py` once they accept.
+- **Themes and publications.** The two 2027 themes (open-source VAM; new technologies in VAM) are on the home page. `publications.html` lists major papers from the past year; edit `PUBS` in `_private/build_site.py`.
+- **2025 speakers** appear in the archived 2025 program.
 
 ## Design
 
 White ground, institutional navy (`#0B2A4A`) with a restrained gold accent (`#F2B632`),
 Inter for all type, thin rules and soft shadows. The home page opens on a full-bleed
 photograph of an OpenCAL printer with a navy gradient overlay, then follows the standard
-conference-site order: organizers, important dates, about, gallery, topics, program at a
-glance, speakers, venue, committee, sponsors.
+conference-site order: organizers, themes, the two days, key dates, photos, sponsors.
 
 | Token | Value | Used for |
 |---|---|---|
@@ -141,30 +131,15 @@ Light only; every colour is painted explicitly.
 | `2025-group.jpg`, `2025-panel-industrial.jpg`, `2025-plenary-device.jpg` | VAM Symposium 2025, Helen Diller Anchor House (organizers' photos; brightened and color-balanced for the web) | Symposium |
 | `speakers/hayden-taylor.jpg` | me.berkeley.edu faculty page | Berkeley ME |
 
-The 2025 group photo is on the home page (About) and the archive page. Replace the OpenCAL hero with your own lab photography when you have it.
+The 2025 group photo is on the home page and the archive page. Replace the OpenCAL hero with your own lab photography when you have it.
 
 ## Editing
 
-The four HTML files are plain, self-contained pages — editable by anyone without a
-toolchain. Header and footer are duplicated in each; change one, change all four.
-
-If you would rather regenerate than hand-edit, the scripts that produced the pages are in
-`_private/` (git-ignored): `build_pages.py` writes all four pages from templates, and
-`speakers.py` then injects the speaker grid, the home-page teaser, and the reading list.
-Run them in that order from the site root:
+The HTML files are plain, self-contained pages, but they are generated: edit
+`_private/build_site.py` (git-ignored) and rebuild from the site root:
 
 ```bash
-python _private/build_pages.py && python _private/speakers.py && python _private/audit.py
+python _private/build_site.py && python _private/audit.py
 ```
 Copy is American English throughout; times are written `9:00 AM` and dates `February 4, 2027`.
 Design tokens (colours, type, spacing) all live at the top of `assets/css/site.css`.
-
-## Link previews and analytics
-
-- **Link previews:** every page carries Open Graph and Twitter card tags with a canonical URL on
-  `vamsymposium.github.io`; the preview image is `assets/img/og-card.jpg` (1200x630). Regenerate it if
-  the dates change.
-- **Visitor counts:** GoatCounter (no cookies, no personal data). The script tag is on every page and
-  reports to `vamsymposium.goatcounter.com`; the dashboard is at that address once the account exists.
-- **Accessibility:** checked with axe-core (WCAG 2.1 AA) on all pages at desktop and phone widths, zero
-  violations as of 2026-09-30. Keep `--gold-2` and `--faint` at their current darker values for contrast.
