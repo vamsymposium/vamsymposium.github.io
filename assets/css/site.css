@@ -262,6 +262,8 @@ img { max-width: 100%; height: auto; display: block; }
 .speaker--panelist .speaker__role { color: var(--navy-3); }
 .speaker__name { font-size: 1.05rem; margin: 0; }
 .speaker__affil { font-size: .85rem; color: var(--muted); margin: 0 0 .45rem; line-height: 1.45; }
+.speaker__photo--blank { display: grid; place-items: center; background: var(--bg-alt); color: var(--muted); font-size: 2.6rem; font-weight: 700; letter-spacing: .04em; }
+.speaker__talk { font-size: .9rem; color: var(--text); margin: 0; line-height: 1.5; }
 .speaker__bio summary { cursor: pointer; list-style: none; font-size: .84rem; font-weight: 600; color: var(--navy-3); display: inline-flex; align-items: center; gap: .3rem; }
 .speaker__bio summary::-webkit-details-marker { display: none; }
 .speaker__bio summary::after { content: "+"; font-family: var(--font-mono); }
